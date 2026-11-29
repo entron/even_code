@@ -38,6 +38,13 @@ A checkpoint in this decade-long, exciting, and sometimes lonely journey is summ
 - `image_patch/` – code and scripts for training and analyzing the image-patch case in the paper. See `image_patch/README.md` for details.
 - `pyproject.toml` and `uv.lock` – Python dependencies and their locked versions.
 
+## Data
+
+Download the COCO 2017 image archive for the experiment you want to run and extract it to a directory of your choice. The experiments use the images directly. [Official COCO download list](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/download.htm)
+
+- **Image patches.** Download `unlabeled2017.zip` (about 19 GB) and set `image_path` in `image_patch/config.yaml` to the extracted `unlabeled2017/` directory. Training saves checkpoints in `image_patch/` when run from that folder. The results script and feature-map notebook expect `checkpoint_epoch_4.pt` there with the default config. [Image-patch guide](image_patch/README.md)
+- **Two pixels.** For the real-image experiment, download `val2017.zip` (about 1 GB). In `generate_gray_image_patches.ipynb`, point `image_folder` and the example `filename` to your extracted `val2017/` images, and set `output_folder` to a writable directory. End both folder paths with `/`. Set `fname` in `maximized_entropy_representation_of_image_patches.ipynb` to the generated `.pickle` file. The synthetic notebook generates its own data. [Two-pixel guide](two_pixel/README.md)
+
 ## Setup
 
 Install uv, then run this from the repository root to create `.venv` with Python 3.12 and CPU PyTorch. [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/)
