@@ -22,20 +22,15 @@ The goal here is to learn a sparse binary population code for small natural imag
 
 ### Setup
 
-1. Create a Python environment (Python 3.9+ recommended).
-2. Install dependencies from the project root:
-   ```bash
-   cd ..  # go to repo root
-   pip install -r requirement.txt
-   ```
-3. Edit `image_patch/config.yaml`:
+1. Sync and activate the uv environment from the repository root. [Setup instructions](../README.md#setup)
+2. Edit `image_patch/config.yaml`.
    - Set `image_path` to a folder of natural images on your machine (e.g., COCO, ImageNet, or any large image collection).
-   - Set `device` to `"cuda:0"` (GPU) or `"cpu"` depending on your hardware.
+   - Keep `device: cuda:0` when using the `cuda` dependency group. Set `device: cpu` when using the default CPU environment.
    - Optionally adjust patch size (`input_height`, `input_width`), batch sizes, optimizer, and number of epochs.
 
 ### Training the encoder
 
-From the repo root:
+With `.venv` active, run these commands from the repository root.
 
 ```bash
 cd image_patch
@@ -53,7 +48,7 @@ To resume from a checkpoint, set `init_from_epoch` in `config.yaml` to the epoch
 
 ### Generating plots and analyses
 
-Once training has finished (or you have at least one checkpoint), run:
+Once you have the checkpoint selected by `n_epoch` and `fname_checkpoint`, run these commands from the repository root with `.venv` active.
 
 ```bash
 cd image_patch
@@ -68,7 +63,7 @@ This will:
 - If `as_gray` is `False`, generate a PCA visualization of feature maps for a sample image in `test_images/` (written as `feature_maps_pca.png` in `plots/`).
 - Create mosaics of similar patches and visualizations of “receptive fields” implied by the learned binary patterns.
 
-For interactive inspection of feature maps on individual images, you can also open the notebook:
+To inspect feature maps on individual images, open the notebook from the repository root with `.venv` active.
 
 ```bash
 cd image_patch

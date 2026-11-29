@@ -18,6 +18,13 @@ This folder contains Jupyter notebooks used to study the two-pixel case in the t
 
 ### Typical workflow
 
+Sync and activate the uv environment, then run these commands from the repository root to start Jupyter. [Setup instructions](../README.md#setup)
+
+```bash
+cd two_pixel
+jupyter notebook
+```
+
 1. Run one (or both) of the data-generation notebooks:
    - `generate_gray_image_patches.ipynb` for real-image two-pixel pairs.
    - `generate_artificial_two_pixels.ipynb` for the synthetic distribution.

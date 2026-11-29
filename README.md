@@ -36,7 +36,36 @@ A checkpoint in this decade-long, exciting, and sometimes lonely journey is summ
 
 - `two_pixel/` – Jupyter notebooks for the two‑pixel case analyzed in the paper. See `two_pixel/README.md`.
 - `image_patch/` – code and scripts for training and analyzing the image-patch case in the paper. See `image_patch/README.md` for details.
-- `requirement.txt` – Python dependencies for running the experiments and notebooks.
+- `pyproject.toml` and `uv.lock` – Python dependencies and their locked versions.
+
+## Setup
+
+Install uv, then run this from the repository root to create `.venv` with Python 3.12 and CPU PyTorch. [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/)
+
+```bash
+uv sync
+```
+
+For an NVIDIA GPU with a CUDA 13.0-compatible driver, select the CUDA wheels when syncing.
+
+```bash
+uv sync --no-group cpu --group cuda
+```
+
+After syncing, activate `.venv` from the repository root. Do this once per terminal session.
+
+```bash
+source .venv/bin/activate
+```
+
+Use `python` and `jupyter` directly in that terminal. For image-patch training, set `device` in `image_patch/config.yaml` to `cpu` or `cuda:0` to match your setup, then run the following commands.
+
+```bash
+cd image_patch
+python train_image_encoder.py
+```
+
+After pulling dependency updates, rerun the sync command for your setup.
 
 
 ## Two directions I am looking for collaborators
